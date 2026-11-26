@@ -97,8 +97,11 @@ export default function GardenPlot({
   )
 
   return (
-    <figure className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-white shadow-sm">
-      <div className="aspect-[4/5] w-full bg-emerald-50" data-renderer={webglAvailable ? 'webgl' : 'svg'}>
+    <figure className="garden-plot-card m-0 overflow-hidden rounded-xl border border-emerald-200 bg-white shadow-sm">
+      <div
+        className="aspect-[4/5] w-full bg-emerald-50"
+        data-renderer={webglAvailable ? 'webgl' : 'svg'}
+      >
         {webglAvailable ? (
           <RendererBoundary fallback={fallback}>
             <Suspense fallback={fallback}>

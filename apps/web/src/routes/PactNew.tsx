@@ -222,7 +222,8 @@ export default function PactNew() {
                     : 'bg-slate-100 text-slate-500'
               }`}
             >
-              {index + 1}. {label}
+              <span className="wizard-step-number">{index + 1}</span>
+              <span>{label}</span>
             </li>
           ))}
         </ol>

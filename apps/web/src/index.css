@@ -195,6 +195,9 @@ button:disabled {
 }
 
 .wizard-progress li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   border-color: transparent !important;
   background: transparent !important;
   color: #777c72 !important;
@@ -205,19 +208,48 @@ button:disabled {
   color: var(--leaf-dark) !important;
 }
 
+.wizard-step-number {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5f4e7;
+  color: #357550;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.wizard-progress li[aria-current='step'] .wizard-step-number {
+  background: #ffc857;
+  color: #5d4313;
+}
+
+.wizard-progress li[aria-current='step'] ~ li .wizard-step-number {
+  background: #f8eee0;
+  color: #91816a;
+}
+
 .goal-choice {
   min-height: 142px;
+  border-radius: 13px !important;
   border-color: #d8dbd1 !important;
-  background: #fff !important;
+  background: linear-gradient(145deg, #fff 70%, #f6fbf4) !important;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease !important;
 }
 
 .goal-choice:hover {
+  transform: translateY(-2px);
   border-color: #8ca47a !important;
 }
 
 .goal-choice[aria-pressed='true'] {
   border-color: var(--leaf) !important;
-  background: #f1f5eb !important;
+  background: linear-gradient(145deg, #edfaef, #fff5df) !important;
   box-shadow: inset 0 -3px var(--leaf) !important;
 }
 
@@ -256,6 +288,22 @@ button:disabled {
 
 .goal-choice-icon--custom {
   background: #ffedbb;
+}
+
+.goal-choice-icon--steps {
+  box-shadow: inset 0 -4px #9ed9ad;
+}
+
+.goal-choice-icon--water {
+  box-shadow: inset 0 -4px #9bd9e6;
+}
+
+.goal-choice-icon--meal {
+  box-shadow: inset 0 -4px #ffb49e;
+}
+
+.goal-choice-icon--workout {
+  box-shadow: inset 0 -4px #c2aeef;
 }
 
 .custom-goal-choice {
@@ -356,6 +404,20 @@ button:disabled {
 .pact-detail-main > h1 {
   max-width: 800px;
   overflow-wrap: anywhere;
+}
+
+.pact-detail-main .pact-overview > div:first-child figure {
+  border-color: #9ed9ad !important;
+  border-radius: 15px !important;
+}
+
+.pact-detail-main .pact-overview > div:first-child figcaption {
+  background: #fffdf7;
+}
+
+.garden-plot-card {
+  border-radius: 15px !important;
+  border-color: #b8e5c7 !important;
 }
 
 .page-heading {
@@ -787,6 +849,33 @@ button:disabled {
 .process-step:nth-child(4) .process-step-number {
   background: #f5dfe9;
   color: #a34768;
+}
+
+.process-step {
+  position: relative;
+}
+
+.process-step::after {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f18b6b;
+  content: '';
+}
+
+.process-step:nth-child(2)::after {
+  background: #ffc857;
+}
+
+.process-step:nth-child(3)::after {
+  background: #66c5dc;
+}
+
+.process-step:nth-child(4)::after {
+  background: #be9dea;
 }
 
 .process-step h3 {
